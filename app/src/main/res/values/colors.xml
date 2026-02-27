@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary childish colors -->
+    <color name="pink_primary">#FF69B4</color>
+    <color name="pink_light">#FFB6C1</color>
+    <color name="pink_dark">#FF1493</color>
+    <color name="purple_soft">#DDA0DD</color>
+    <color name="purple_light">#E6D5F0</color>
+    <color name="yellow_bright">#FFD700</color>
+    <color name="sky_blue">#87CEEB</color>
+    <color name="mint_green">#98FB98</color>
+    <color name="coral">#FF7F7F</color>
+    <color name="peach">#FFDAB9</color>
+    <color name="lavender">#E6E6FA</color>
+
+    <!-- Background -->
+    <color name="bg_start">#FFF0F5</color>
+    <color name="bg_end">#E6D5F0</color>
+
+    <!-- Face colors -->
+    <color name="skin_color">#FFDAB9</color>
+    <color name="hair_brown">#8B4513</color>
+    <color name="headscarf_pink">#FF69B4</color>
+    <color name="eye_green">#2E8B57</color>
+    <color name="lip_pink">#FF6B81</color>
+    <color name="cheek_rosy">#FFB6C1</color>
+
+    <!-- Makeup colors -->
+    <color name="makeup_red">#FF0000</color>
+    <color name="makeup_pink">#FF69B4</color>
+    <color name="makeup_orange">#FF8C00</color>
+    <color name="makeup_purple">#9370DB</color>
+    <color name="makeup_blue">#4169E1</color>
+    <color name="makeup_green">#32CD32</color>
+    <color name="makeup_gold">#FFD700</color>
+    <color name="makeup_black">#1A1A1A</color>
+    <color name="makeup_brown">#8B4513</color>
+    <color name="makeup_magenta">#FF00FF</color>
+
+    <!-- UI -->
+    <color name="white">#FFFFFF</color>
+    <color name="tool_bg">#FFF5EE</color>
+    <color name="tool_selected">#FFD1EC</color>
+    <color name="button_shadow">#33000000</color>
+</resources>

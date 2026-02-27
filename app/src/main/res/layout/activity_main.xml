@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:ads="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient"
+    android:orientation="vertical">
+
+    <!-- Top Ad Banner -->
+    <com.google.android.gms.ads.AdView
+        android:id="@+id/adViewTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        ads:adSize="BANNER"
+        ads:adUnitId="ca-app-pub-3940256099942544/6300978111" />
+
+    <!-- Main Game Area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:padding="4dp">
+
+        <!-- Face Area -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_margin="4dp">
+
+            <!-- Masha's Face (base layer) -->
+            <com.mashaface.game.MashaFaceView
+                android:id="@+id/mashaFaceView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- Makeup Canvas (overlay) -->
+            <com.mashaface.game.MakeupCanvasView
+                android:id="@+id/makeupCanvasView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+        </FrameLayout>
+
+        <!-- Tool Panel (right side) -->
+        <LinearLayout
+            android:id="@+id/toolPanel"
+            android:layout_width="56dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+
+            <!-- Lipstick -->
+            <ImageView
+                android:id="@+id/btnLipstick"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="3dp"
+                android:src="@drawable/ic_lipstick"
+                android:background="@drawable/btn_tool_selected"
+                android:padding="6dp"
+                android:contentDescription="@string/tool_lipstick"
+                android:scaleType="fitCenter" />
+
+            <!-- Blush -->
+            <ImageView
+                android:id="@+id/btnBlush"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="3dp"
+                android:src="@drawable/ic_blush"
+                android:background="@drawable/btn_tool"
+                android:padding="6dp"
+                android:contentDescription="@string/tool_blush"
+                android:scaleType="fitCenter" />
+
+            <!-- Eyeshadow -->
+            <ImageView
+                android:id="@+id/btnEyeshadow"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="3dp"
+                android:src="@drawable/ic_eyeshadow"
+                android:background="@drawable/btn_tool"
+                android:padding="6dp"
+                android:contentDescription="@string/tool_eyeshadow"
+                android:scaleType="fitCenter" />
+
+            <!-- Eyeliner -->
+            <ImageView
+                android:id="@+id/btnEyeliner"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="3dp"
+                android:src="@drawable/ic_eyeliner"
+                android:background="@drawable/btn_tool"
+                android:padding="6dp"
+                android:contentDescription="@string/tool_eyeliner"
+                android:scaleType="fitCenter" />
+
+            <!-- Stickers -->
+            <ImageView
+                android:id="@+id/btnStickers"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="3dp"
+                android:src="@drawable/ic_stickers"
+                android:background="@drawable/btn_tool"
+                android:padding="6dp"
+                android:contentDescription="@string/tool_stickers"
+                android:scaleType="fitCenter" />
+
+            <!-- Eraser -->
+            <ImageView
+                android:id="@+id/btnEraser"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="3dp"
+                android:src="@drawable/ic_eraser"
+                android:background="@drawable/btn_tool"
+                android:padding="6dp"
+                android:contentDescription="@string/tool_eraser"
+                android:scaleType="fitCenter" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Color Picker Row -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <LinearLayout
+            android:id="@+id/colorPickerRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <View android:id="@+id/colorRed"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+            <View android:id="@+id/colorPink"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+            <View android:id="@+id/colorOrange"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+            <View android:id="@+id/colorPurple"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+            <View android:id="@+id/colorBlue"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+            <View android:id="@+id/colorGreen"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+            <View android:id="@+id/colorGold"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+            <View android:id="@+id/colorMagenta"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+            <View android:id="@+id/colorBrown"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+            <View android:id="@+id/colorBlack"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/btn_color_circle" />
+
+        </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <!-- Middle Ad Banner -->
+    <com.google.android.gms.ads.AdView
+        android:id="@+id/adViewMiddle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        ads:adSize="BANNER"
+        ads:adUnitId="ca-app-pub-3940256099942544/6300978111" />
+
+    <!-- Action Buttons Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="6dp">
+
+        <!-- Undo Button -->
+        <LinearLayout
+            android:id="@+id/btnUndo"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/btn_action"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginEnd="12dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_undo"
+                android:layout_marginEnd="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_undo"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Reset Button -->
+        <LinearLayout
+            android:id="@+id/btnReset"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/btn_action"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_reset"
+                android:layout_marginEnd="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_reset"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Bottom Ad Banner -->
+    <com.google.android.gms.ads.AdView
+        android:id="@+id/adViewBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        ads:adSize="LARGE_BANNER"
+        ads:adUnitId="ca-app-pub-3940256099942544/6300978111" />
+
+</LinearLayout>

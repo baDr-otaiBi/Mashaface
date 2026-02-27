@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Lipstick tube body -->
+    <path
+        android:pathData="M20,38 L20,22 L28,22 L28,38 Z"
+        android:fillColor="#FF69B4"
+        android:strokeColor="#E0559E"
+        android:strokeWidth="1" />
+    <!-- Lipstick tip -->
+    <path
+        android:pathData="M20,22 L24,10 L28,22 Z"
+        android:fillColor="#FF1744"
+        android:strokeColor="#D50000"
+        android:strokeWidth="1" />
+    <!-- Lipstick cap line -->
+    <path
+        android:pathData="M19,30 L29,30"
+        android:strokeColor="#E0559E"
+        android:strokeWidth="1.5" />
+    <!-- Shine -->
+    <path
+        android:pathData="M22,14 L23,18"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1"
+        android:strokeLineCap="round" />
+</vector>

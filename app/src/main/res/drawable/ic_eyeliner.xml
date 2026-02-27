@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Pencil body -->
+    <path
+        android:pathData="M12,36 L18,30 L36,12 L40,16 L22,34 L16,40 Z"
+        android:fillColor="#2C2C2C"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="1" />
+    <!-- Pencil tip -->
+    <path
+        android:pathData="M12,36 L16,40 L8,42 Z"
+        android:fillColor="#FFD700" />
+    <!-- Pencil stripe -->
+    <path
+        android:pathData="M20,32 L34,18"
+        android:strokeColor="#444444"
+        android:strokeWidth="1" />
+    <!-- Shine -->
+    <path
+        android:pathData="M30,16 L32,14"
+        android:strokeColor="#666666"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round" />
+</vector>

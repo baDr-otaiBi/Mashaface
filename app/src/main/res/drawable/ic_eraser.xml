@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Eraser body -->
+    <path
+        android:pathData="M10,28 L22,16 L38,32 L26,44 Z"
+        android:fillColor="#FFB6C1"
+        android:strokeColor="#FF69B4"
+        android:strokeWidth="1.5" />
+    <!-- Eraser bottom part -->
+    <path
+        android:pathData="M10,28 L18,20 L34,36 L26,44 Z"
+        android:fillColor="#FF87A8" />
+    <!-- Divider line -->
+    <path
+        android:pathData="M18,20 L34,36"
+        android:strokeColor="#E0559E"
+        android:strokeWidth="1" />
+    <!-- Eraser marks -->
+    <path
+        android:pathData="M12,10 L16,6 M20,8 L22,4 M28,10 L30,6"
+        android:strokeColor="#DDA0DD"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round" />
+</vector>

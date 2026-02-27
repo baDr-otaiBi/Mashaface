@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Palette base -->
+    <path
+        android:pathData="M8,14 L40,14 Q42,14 42,16 L42,34 Q42,36 40,36 L8,36 Q6,36 6,34 L6,16 Q6,14 8,14 Z"
+        android:fillColor="#E6D5F0"
+        android:strokeColor="#DDA0DD"
+        android:strokeWidth="1.5" />
+    <!-- Color circle 1 -->
+    <path
+        android:pathData="M16,25 m-5,0 a5,5 0,1 1,10 0 a5,5 0,1 1,-10 0"
+        android:fillColor="#9370DB" />
+    <!-- Color circle 2 -->
+    <path
+        android:pathData="M32,25 m-5,0 a5,5 0,1 1,10 0 a5,5 0,1 1,-10 0"
+        android:fillColor="#4169E1" />
+    <!-- Shine -->
+    <path
+        android:pathData="M14,23 m-1.5,0 a1.5,1.5 0,1 1,3 0 a1.5,1.5 0,1 1,-3 0"
+        android:fillColor="#FFFFFF" />
+</vector>

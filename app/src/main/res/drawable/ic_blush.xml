@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Compact case -->
+    <path
+        android:pathData="M10,18 Q10,12 24,12 Q38,12 38,18 L38,30 Q38,36 24,36 Q10,36 10,30 Z"
+        android:fillColor="#FFB6C1"
+        android:strokeColor="#FF69B4"
+        android:strokeWidth="1.5" />
+    <!-- Blush powder circle -->
+    <path
+        android:pathData="M24,24 m-8,0 a8,8 0,1 1,16 0 a8,8 0,1 1,-16 0"
+        android:fillColor="#FF8A9E" />
+    <!-- Shine -->
+    <path
+        android:pathData="M20,20 m-2,0 a2,2 0,1 1,4 0 a2,2 0,1 1,-4 0"
+        android:fillColor="#FFD1DC" />
+</vector>
