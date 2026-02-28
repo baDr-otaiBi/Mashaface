@@ -14,8 +14,9 @@
     <color name="lavender">#E6E6FA</color>
 
     <!-- Background -->
-    <color name="bg_start">#FFF0F5</color>
-    <color name="bg_end">#E6D5F0</color>
+    <color name="bg_start">#FFF5F9</color>
+    <color name="bg_center">#FFE8F4</color>
+    <color name="bg_end">#E8D0F8</color>
 
     <!-- Face colors -->
     <color name="skin_color">#FFDAB9</color>
@@ -42,4 +43,12 @@
     <color name="tool_bg">#FFF5EE</color>
     <color name="tool_selected">#FFD1EC</color>
     <color name="button_shadow">#33000000</color>
+
+    <!-- Stage colors -->
+    <color name="stage_title">#D4457A</color>
+    <color name="stage_gold">#FFD700</color>
+    <color name="stage_complete_bg">#FFF0E6</color>
+    <color name="stage_locked_bg">#F0F0F0</color>
+    <color name="stage_locked_border">#CCCCCC</color>
+    <color name="stage_success">#4CAF50</color>
 </resources>
