@@ -1,18 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:ads="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_gradient"
     android:orientation="vertical">
 
-    <!-- Top Ad Banner -->
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/adViewTop"
+    <!-- Stage Header / Ad placeholder (top) -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        ads:adSize="BANNER"
-        ads:adUnitId="ca-app-pub-3940256099942544/6300978111" />
+        android:layout_height="50dp"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/stageHeaderText"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#D4457A"
+            android:visibility="gone"
+            android:background="#08000000" />
+
+    </FrameLayout>
 
     <!-- Main Game Area -->
     <LinearLayout
@@ -200,13 +210,10 @@
 
     </HorizontalScrollView>
 
-    <!-- Middle Ad Banner -->
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/adViewMiddle"
+    <!-- Ad placeholder (middle) - empty space reserved -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        ads:adSize="BANNER"
-        ads:adUnitId="ca-app-pub-3940256099942544/6300978111" />
+        android:layout_height="50dp" />
 
     <!-- Action Buttons Row -->
     <LinearLayout
@@ -277,12 +284,9 @@
 
     </LinearLayout>
 
-    <!-- Bottom Ad Banner -->
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/adViewBottom"
+    <!-- Ad placeholder (bottom) - empty space reserved -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        ads:adSize="LARGE_BANNER"
-        ads:adUnitId="ca-app-pub-3940256099942544/6300978111" />
+        android:layout_height="100dp" />
 
 </LinearLayout>

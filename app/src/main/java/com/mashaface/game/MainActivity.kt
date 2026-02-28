@@ -1,30 +1,27 @@
 package com.mashaface.game
 
+import android.app.AlertDialog
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
-import android.view.animation.AnimationUtils
 import android.view.animation.OvershootInterpolator
 import android.view.animation.ScaleAnimation
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdView
-import com.google.android.gms.ads.MobileAds
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var makeupCanvas: MakeupCanvasView
     private lateinit var soundManager: SoundManager
-
-    private lateinit var adViewTop: AdView
-    private lateinit var adViewMiddle: AdView
-    private lateinit var adViewBottom: AdView
+    private lateinit var stageManager: StageManager
 
     private val toolButtons = mutableListOf<ImageView>()
     private val colorViews = mutableListOf<View>()
@@ -32,17 +29,26 @@ class MainActivity : AppCompatActivity() {
     private var selectedToolIndex = 0
     private var selectedColorIndex = 0
 
+    // Stage tracking
+    private var currentStageId = 0 // 0 = free play
+    private val toolUsageCount = mutableMapOf<MakeupTool, Int>()
+    private var totalStrokeCount = 0
+    private var stageCompleted = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         setupFullscreen()
+        stageManager = StageManager(this)
+        currentStageId = intent.getIntExtra("stage_id", 0)
+
         initViews()
         initSound()
         initTools()
         initColors()
         initActionButtons()
-        initAds()
+        updateStageHeader()
     }
 
     private fun setupFullscreen() {
@@ -66,9 +72,14 @@ class MainActivity : AppCompatActivity() {
     private fun initViews() {
         makeupCanvas = findViewById(R.id.makeupCanvasView)
 
-        adViewTop = findViewById(R.id.adViewTop)
-        adViewMiddle = findViewById(R.id.adViewMiddle)
-        adViewBottom = findViewById(R.id.adViewBottom)
+        // Set stroke listener for stage tracking
+        makeupCanvas.onStrokeCompleted = { tool ->
+            if (currentStageId > 0 && !stageCompleted) {
+                toolUsageCount[tool] = (toolUsageCount[tool] ?: 0) + 1
+                totalStrokeCount++
+                checkStageCompletion()
+            }
+        }
     }
 
     private fun initSound() {
@@ -99,17 +110,14 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Default selection
         selectTool(0)
         makeupCanvas.currentTool = tools[0]
     }
 
     private fun selectTool(index: Int) {
-        // Deselect previous
         if (selectedToolIndex < toolButtons.size) {
             toolButtons[selectedToolIndex].setBackgroundResource(R.drawable.btn_tool)
         }
-        // Select new
         selectedToolIndex = index
         if (index < toolButtons.size) {
             toolButtons[index].setBackgroundResource(R.drawable.btn_tool_selected)
@@ -129,7 +137,6 @@ class MainActivity : AppCompatActivity() {
             val view = findViewById<View>(id)
             colorViews.add(view)
 
-            // Set the background color
             val drawable = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
                 setColor(colors[index])
@@ -143,7 +150,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Default: first color selected
         selectColor(0)
         makeupCanvas.currentColor = colors[0]
     }
@@ -151,7 +157,6 @@ class MainActivity : AppCompatActivity() {
     private fun selectColor(index: Int) {
         val colors = MakeupTool.MAKEUP_COLORS
 
-        // Reset previous selection border
         if (selectedColorIndex < colorViews.size) {
             val prevDrawable = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
@@ -163,7 +168,6 @@ class MainActivity : AppCompatActivity() {
 
         selectedColorIndex = index
 
-        // Highlight new selection with white thick border
         if (index < colorViews.size) {
             val drawable = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
@@ -184,18 +188,89 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnReset).setOnClickListener {
             makeupCanvas.reset()
             animateBounce(it)
+            // Reset stage tracking
+            toolUsageCount.clear()
+            totalStrokeCount = 0
+            stageCompleted = false
         }
     }
 
-    private fun initAds() {
-        Thread {
-            MobileAds.initialize(this) {}
-        }.start()
+    private fun updateStageHeader() {
+        val stageHeader = findViewById<TextView>(R.id.stageHeaderText)
+        if (currentStageId > 0) {
+            val stage = StageManager.STAGES.find { it.id == currentStageId }
+            if (stage != null) {
+                stageHeader.text = getString(stage.titleRes)
+                stageHeader.visibility = View.VISIBLE
+            }
+        } else {
+            stageHeader.text = getString(R.string.free_play)
+            stageHeader.visibility = View.VISIBLE
+        }
+    }
 
-        val adRequest = AdRequest.Builder().build()
-        adViewTop.loadAd(adRequest)
-        adViewMiddle.loadAd(adRequest)
-        adViewBottom.loadAd(adRequest)
+    private fun checkStageCompletion() {
+        if (stageCompleted) return
+
+        val stars = stageManager.checkCompletion(currentStageId, toolUsageCount, totalStrokeCount)
+        if (stars > 0) {
+            stageCompleted = true
+            stageManager.completeStage(currentStageId, stars)
+            showCompletionDialog(stars)
+        }
+    }
+
+    private fun showCompletionDialog(stars: Int) {
+        val stage = StageManager.STAGES.find { it.id == currentStageId } ?: return
+
+        val starsText = buildString {
+            for (i in 1..3) {
+                append(if (i <= stars) "\u2605" else "\u2606")
+            }
+        }
+
+        val dialogLayout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dpToPx(24), dpToPx(20), dpToPx(24), dpToPx(12))
+        }
+
+        val congrats = TextView(this).apply {
+            text = getString(R.string.stage_complete_title)
+            textSize = 24f
+            setTextColor(Color.parseColor("#D4457A"))
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+        }
+        dialogLayout.addView(congrats)
+
+        val starsView = TextView(this).apply {
+            text = starsText
+            textSize = 40f
+            setTextColor(Color.parseColor("#FFD700"))
+            gravity = Gravity.CENTER
+            setPadding(0, dpToPx(8), 0, dpToPx(8))
+        }
+        dialogLayout.addView(starsView)
+
+        val desc = TextView(this).apply {
+            text = getString(R.string.stage_complete_desc, getString(stage.titleRes))
+            textSize = 16f
+            setTextColor(Color.parseColor("#666666"))
+            gravity = Gravity.CENTER
+        }
+        dialogLayout.addView(desc)
+
+        AlertDialog.Builder(this)
+            .setView(dialogLayout)
+            .setPositiveButton(R.string.btn_next_stage) { _, _ ->
+                finish()
+            }
+            .setNegativeButton(R.string.btn_keep_playing) { dialog, _ ->
+                dialog.dismiss()
+            }
+            .setCancelable(true)
+            .show()
     }
 
     private fun animateBounce(view: View) {
@@ -216,24 +291,7 @@ class MainActivity : AppCompatActivity() {
         return (dp * resources.displayMetrics.density).toInt()
     }
 
-    override fun onPause() {
-        adViewTop.pause()
-        adViewMiddle.pause()
-        adViewBottom.pause()
-        super.onPause()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        adViewTop.resume()
-        adViewMiddle.resume()
-        adViewBottom.resume()
-    }
-
     override fun onDestroy() {
-        adViewTop.destroy()
-        adViewMiddle.destroy()
-        adViewBottom.destroy()
         soundManager.release()
         super.onDestroy()
     }

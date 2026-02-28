@@ -9,5 +9,20 @@
     <string name="tool_eraser">Eraser</string>
     <string name="btn_undo">Undo</string>
     <string name="btn_reset">Reset</string>
-    <string name="ad_banner_id">ca-app-pub-3940256099942544/6300978111</string>
+
+    <!-- Stages -->
+    <string name="stages_title">Choose a Stage</string>
+    <string name="free_play">Free Play</string>
+    <string name="stage_1_title">Pretty Lips</string>
+    <string name="stage_1_desc">Apply lipstick and blush to make Masha beautiful!</string>
+    <string name="stage_2_title">Sparkling Eyes</string>
+    <string name="stage_2_desc">Use eyeshadow and eyeliner for a dazzling look!</string>
+    <string name="stage_3_title">Full Glam</string>
+    <string name="stage_3_desc">Use all tools for a complete makeover masterpiece!</string>
+
+    <!-- Stage completion -->
+    <string name="stage_complete_title">Stage Complete!</string>
+    <string name="stage_complete_desc">You finished %1$s beautifully!</string>
+    <string name="btn_next_stage">Next Stage</string>
+    <string name="btn_keep_playing">Keep Playing</string>
 </resources>

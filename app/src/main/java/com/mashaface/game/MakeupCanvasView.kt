@@ -38,6 +38,9 @@ class MakeupCanvasView @JvmOverloads constructor(
     // Sound manager reference
     var soundManager: SoundManager? = null
 
+    // Stroke completion callback for stage tracking
+    var onStrokeCompleted: ((MakeupTool) -> Unit)? = null
+
     // Sticker cycling
     private var stickerIndex = 0
     private val stickerTypes = listOf("star", "heart", "flower")
@@ -71,6 +74,7 @@ class MakeupCanvasView @JvmOverloads constructor(
                     strokes.add(stroke)
                     drawSticker(x, y, currentColor)
                     soundManager?.playForTool(currentTool)
+                    onStrokeCompleted?.invoke(currentTool)
                     invalidate()
                 } else {
                     currentStroke = Stroke(currentTool, currentColor).also {
@@ -93,6 +97,7 @@ class MakeupCanvasView @JvmOverloads constructor(
             MotionEvent.ACTION_UP -> {
                 currentStroke?.let { stroke ->
                     strokes.add(stroke)
+                    onStrokeCompleted?.invoke(stroke.tool)
                     currentStroke = null
                 }
                 soundManager?.stopPlaying()
